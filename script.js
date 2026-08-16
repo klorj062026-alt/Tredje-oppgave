@@ -245,8 +245,30 @@ skal returnere "whao is ohe ptino tf ohis?"
 ******************************************************************************/
 
 function doubleSwap(string, charA, charB) {
-  // Skriv koden for oppgave 4 her
+  //   // Skriv koden for oppgave 4 her
+  // Lager en ny variabel som heter resultat som foreløpig har en verdi på en tom string ""
+  let resultat = "";
+  //   // Lage en for-loop som går igjennom hver bokstav.
+  //   // indeks, starter på 0; skal fortsette helt til indeks er mindre enn lengden på string; og skal øke med 1 for hver gang.
+  for (let i = 0; i < string.length; i++) {
+    let bokstaven = string[i];
+    // string[i] skal hente ut hver og en av bokstavene. if/else sjekker som plukker ut de aktuelle bokstavene i parameteret charA og charB, og til slutt en else, som bare legger til alle andre bokstaver. Viktig med += i if else sjekken, ellers ville den ikke lagt til alle nye strings som kommer fra resultat.
+    if (bokstaven === charA) {
+      resultat += charB;
+    } else if (bokstaven === charB) {
+      resultat += charA;
+    } else {
+      resultat += bokstaven;
+    }
+  }
+  return resultat;
 }
+
+console.log(doubleSwap("this is a string", "i", "s"));
+
+console.log(doubleSwap("m#ybe #nother #ppro#ch is necess#ry", "#", "a"));
+
+console.log(doubleSwap("what is the point of this?", "o", "t"));
 
 /******************************************************************************
 5.
