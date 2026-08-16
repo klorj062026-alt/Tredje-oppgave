@@ -90,6 +90,9 @@ let combinedAge = 0;
 
 // Skriv koden for oppgave 1 her
 
+// variabel med verdi 0 som skal hjelpe med å plukke ut "Otto" senere.
+let antallMed = 0;
+
 // For løkke som går igjennom people arrayen og hopper over "Otto"(Otto forblir uendret)
 
 // PS Her har jeg laget en for(let person of people)-løkke fordi jeg har antatt at det er det dere er ute etter. Oppgaven ber likevel om en "vanlig" for-løkke. Som burde vært "for(let i = 0(starter på 0); i < people.length(går hele arrayet) i++(øker med 1 pr runde)); {if(sjekker etter...) people[i.name ==="Otto"]{continue(hopper over "Otto")}}" Jeg nevner dette fordi jeg er usikker på hva dere nøyaktig ber meg om å gjøre her.
@@ -108,16 +111,17 @@ for (let person of people) {
   // Her har jeg laget en ny key som heter city som returnere verdien til tilfeldigBy funksjonen, da med (cities) som parameter.
   // For å sjekke om noen er male eller female, trengs det en boolean, men siden person.male allerede er en boolean fra før, trengs det ikke å lage noen sjekk fra scratch. istedet lager jeg bare to nye key "Mr." og "Mrs." og putter det inn i en if-else statement.
   if (person.male) {
-    person.title = "Mr. ";
+    person.title = "Mr.";
   } else {
-    person.title = "Mrs. ";
+    person.title = "Ms.";
   }
   // Legger til 2 år
   person.age += 2;
   // Legge til strengen "Coding" i begynnelsen av hver Hobbies array. For å legge noe til i en array må vi bruke .unshift() metoden.
-  person.hobbies.unshift("Coding");
+  person.hobbies.unshift("coding");
   // Regne ut kombinert alder. CombinedAge variabelen ligger klar ovenfor og er satt til tallet 0. For å oppdatere denne alderen trenger jeg bare å lage en ny variabel og legge til + person.age i verdien. Dette kan jeg enten gjøre ved å skrive combinedAge =(er nå) combinedAge + person.age. Eller bruke en compund assignment operator som er...
   combinedAge += person.age;
+  antallMed += 1;
 }
 
 console.log(people);
@@ -129,7 +133,9 @@ console.log(combinedAge);
 
 let averageAge = 0;
 
-averageAge = combinedAge / (people.length - 1);
+// Combined age(også uten "Otto")
+
+averageAge = combinedAge / antallMed;
 
 console.log(averageAge);
 
